@@ -1,0 +1,38 @@
+CREATE TABLE Product(
+id TEXT PRIMARY KEY,
+name TEXT NOT NULL,
+description TEXT,
+price REAL NOT NULL,
+imageUrl TEXT,
+stock Integer NOT NULL,
+brand TEXT,
+rating REAL DEFAULT 0
+);
+
+insertProduct:
+INSERT INTO Product(id,name,description,price,imageUrl,stock,brand,rating)
+VALUES(?,?,?,?,?,?,?,?);
+
+getAllProducts:
+SELECT * FROM Product;
+
+getProductbyId:
+SELECT * FROM Product WHERE id == ?;
+
+updateStock:
+UPDATE Product
+SET stock = ?
+WHERE id == ?;
+
+decreaseStock:
+UPDATE Product
+SET stock = stock - ?
+WHERE id == ?;
+
+increaseStock:
+UPDATE Product
+SET stock = stock + ?
+WHERE id == ?;
+
+count:
+SELECT COUNT(*) FROM Product;

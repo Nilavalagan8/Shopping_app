@@ -1,0 +1,15 @@
+CREATE TABLE User(
+email TEXT NOT NULL PRIMARY KEY,
+name TEXT NOT NULL,
+password TEXT NOT NULL
+);
+
+insertUser:
+INSERT INTO User(email,name,password)
+VALUES (?,?,?);
+
+getUserByEmail:
+SELECT * FROM User WHERE email == ?;
+
+getAllUser:
+SELECT * FROM User;
